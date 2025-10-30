@@ -10,6 +10,11 @@ export const appRoutes: Routes = [
         children: [
             {
                 path: '',
+                loadComponent: () => import('./app/pages/dashboards/send').then(c => c.Send),
+                data: { breadcrumb: 'Transfert' },
+            },
+             {
+                path: 'dashboard-ecommerce',
                 loadComponent: () => import('./app/pages/dashboards/ecommercedashboard').then(c => c.EcommerceDashboard),
                 data: { breadcrumb: 'E-Commerce Dashboard' },
             },
